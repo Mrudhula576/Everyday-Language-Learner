@@ -6,6 +6,7 @@ import { addRoute, currentPath, link, match, setNotFound, startRouter } from './
 import { NAV, NOT_FOUND, ROUTES } from './routes.js';
 import { PAGES } from './pages/index.js';
 import placeholder from './pages/placeholder.js';
+import { hasSession } from './session.js';
 
 const chrome = document.getElementById('chrome');
 const main = document.getElementById('main');
@@ -64,6 +65,12 @@ function focusBar(route) {
 }
 
 function render({ route, params }) {
+  // Logged-in learners skip Landing, Sign up and Log in.
+  if (route.guestOnly && hasSession()) {
+    location.replace('#/home');
+    return;
+  }
+
   if (typeof cleanup === 'function') cleanup();
   cleanup = null;
 
@@ -93,15 +100,16 @@ document.getElementById('skipLink').addEventListener('click', () => {
   (main.querySelector('h1') || main).focus();
 });
 
-// Coming back from Google sign-in (?code=...): finish signing in first,
-// then open the right page.
-if (/[?&](code|error)=/.test(location.search)) {
-  let next = '/signup';
+// Coming back from Google sign-in (?code=...) or a password reset link
+// (?token_hash=...): finish signing in first, then open the right page.
+// Errors from Supabase links can also arrive in the hash (#error=...).
+if (/[?&](code|error|token_hash)=/.test(location.search) || /^#error=/.test(location.hash)) {
+  let next = '/login';
   try {
-    const { finishOAuthRedirect } = await import('./auth.js');
-    next = await finishOAuthRedirect();
+    const { finishAuthRedirect } = await import('./auth.js');
+    next = await finishAuthRedirect();
   } catch (err) {
-    console.error('Could not finish Google sign-in:', err);
+    console.error('Could not finish signing in:', err);
   }
   history.replaceState(null, '', `${location.pathname}#${next}`);
 }

@@ -4,7 +4,7 @@
 // is only used when the network fails. API calls (/api/...) are never cached.
 // Bump CACHE when the list of app files changes.
 
-const CACHE = 'maatalu-v3';
+const CACHE = 'maatalu-v4';
 const APP_FILES = [
   './',
   './index.html',
@@ -20,10 +20,15 @@ const APP_FILES = [
   './js/i18n.js',
   './js/router.js',
   './js/routes.js',
+  './js/session.js',
+  './js/pages/forgot.js',
+  './js/pages/forms.js',
   './js/pages/index.js',
   './js/pages/landing.js',
+  './js/pages/login.js',
   './js/pages/signup.js',
   './js/pages/placeholder.js',
+  './js/pages/reset.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
