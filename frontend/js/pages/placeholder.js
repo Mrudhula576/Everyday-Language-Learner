@@ -4,6 +4,7 @@
 
 import { bi, esc, getTextMode, setTextMode, t } from '../i18n.js';
 import { link, match } from '../router.js';
+import { hasSession } from '../session.js';
 
 const ISSUES_URL = 'https://github.com/Mrudhula576/Everyday-Language-Learner/issues/';
 
@@ -43,11 +44,25 @@ export default {
                <a href="${ISSUES_URL}${route.issue}" target="_blank" rel="noopener">#${route.issue}</a></p>`
           : ''}
         ${route.path === '/settings' ? textModeSwitch() : ''}
+        ${route.path === '/settings' && hasSession()
+          ? `<button class="btn btn-ghost" type="button" data-log-out>${bi('logOut')}</button>`
+          : ''}
         <nav class="next-links" aria-label="Next pages">${next.join('')}</nav>
       </section>`;
   },
 
   mount(root) {
     root.querySelector('[data-text-mode]')?.addEventListener('change', (e) => setTextMode(e.target.value));
+
+    // Temporary: the real Settings page (#20) gets its own Log out.
+    root.querySelector('[data-log-out]')?.addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        const { logOut } = await import('../auth.js');
+        await logOut();
+      } finally {
+        location.hash = '#/login';
+      }
+    });
   },
 };

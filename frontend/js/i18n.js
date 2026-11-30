@@ -149,6 +149,61 @@ const STRINGS = {
   why3: { en: 'Games make practice fun', te: 'ఆటలతో సాధన సరదాగా ఉంటుంది' },
   why4: { en: 'Progress saved on every device', te: 'మీ ప్రగతి అన్ని పరికరాల్లో సేవ్ అవుతుంది' },
 
+  // Log in
+  loginPanelTitle: { en: 'Pick up where you left off', te: 'ఆపిన చోటు నుండి కొనసాగించండి' },
+  loginPanel: {
+    en: 'Your lessons and scores are saved, so you can continue on any device: phone, tablet or laptop.',
+    te: 'మీ పాఠాలు, మార్కులు సేవ్ అవుతాయి. ఫోన్, ట్యాబ్లెట్ లేదా ల్యాప్‌టాప్ — ఏ పరికరంలోనైనా కొనసాగించవచ్చు.',
+  },
+  fieldIdentifier: { en: 'Email or username', te: 'ఈమెయిల్ లేదా పేరు' },
+  forgotPassword: { en: 'Forgot password?', te: 'పాస్‌వర్డ్ మర్చిపోయారా?' },
+  newHere: { en: 'New here?', te: 'కొత్తవారా?' },
+  loggingIn: { en: 'Logging in…', te: 'లాగిన్ అవుతోంది…' },
+  errIdentifierEmpty: { en: 'Enter your email or username', te: 'మీ ఈమెయిల్ లేదా పేరు రాయండి' },
+  errPasswordEmpty: { en: 'Enter your password', te: 'మీ పాస్‌వర్డ్ రాయండి' },
+  errWrongLogin: {
+    en: 'The email/username or password is wrong. Check them and try again.',
+    te: 'ఈమెయిల్/పేరు లేదా పాస్‌వర్డ్ తప్పు. ఒకసారి చూసి మళ్ళీ ప్రయత్నించండి.',
+  },
+  errUsernameLoginDown: {
+    en: "Logging in with a username isn't working right now. Use your email instead.",
+    te: 'ఇప్పుడు పేరుతో లాగిన్ పనిచేయడం లేదు. మీ ఈమెయిల్‌తో లాగిన్ అవ్వండి.',
+  },
+  errEmailNotConfirmed: {
+    en: 'Confirm your email first: open the email we sent you.',
+    te: 'ముందు మీ ఈమెయిల్ నిర్ధారించండి: మేము పంపిన ఈమెయిల్ తెరవండి.',
+  },
+  logOut: { en: 'Log out', te: 'లాగ్ అవుట్' },
+
+  // Forgot / reset password
+  backToLogin: { en: 'Back to log in', te: 'లాగిన్‌కి వెనక్కి' },
+  forgotIntro: { en: "Enter your email and we'll send you a link.", te: 'మీ ఈమెయిల్‌కి లింక్ పంపుతాము.' },
+  sendResetLink: { en: 'Send reset link', te: 'లింక్ పంపండి' },
+  sending: { en: 'Sending…', te: 'పంపుతున్నాం…' },
+  checkEmailTitle: { en: 'Check your email', te: 'మీ ఈమెయిల్ చూడండి' },
+  checkEmailBody: {
+    en: "If an account uses {email}, we've sent it a link. The link works for 1 hour.",
+    te: '{email} తో ఖాతా ఉంటే, దానికి లింక్ పంపాము. ఆ లింక్ 1 గంట వరకు పనిచేస్తుంది.',
+  },
+  useOtherEmail: { en: 'Use a different email', te: 'వేరే ఈమెయిల్ వాడండి' },
+  errResetLink: {
+    en: 'That reset link has expired or was already used. Ask for a new one below.',
+    te: 'ఆ లింక్ గడువు ముగిసింది లేదా ఇప్పటికే వాడారు. కింద కొత్త లింక్ అడగండి.',
+  },
+  resetIntro: { en: 'Choose a new password for your account.', te: 'మీ ఖాతాకు కొత్త పాస్‌వర్డ్ ఎంచుకోండి.' },
+  fieldNewPassword: { en: 'New password', te: 'కొత్త పాస్‌వర్డ్' },
+  savePassword: { en: 'Save new password', te: 'కొత్త పాస్‌వర్డ్ సేవ్ చేయండి' },
+  saving: { en: 'Saving…', te: 'సేవ్ చేస్తున్నాం…' },
+  errSamePassword: {
+    en: "That's your current password. Choose a different one.",
+    te: 'ఇది మీ ప్రస్తుత పాస్‌వర్డ్. వేరేది ఎంచుకోండి.',
+  },
+  resetNoSession: {
+    en: 'This page opens from the link in your reset email. If the link expired, ask for a new one.',
+    te: 'ఈ పేజీ మీ ఈమెయిల్‌లోని లింక్ నుండి తెరుచుకుంటుంది. లింక్ గడువు ముగిస్తే, కొత్తది అడగండి.',
+  },
+  askNewLink: { en: 'Get a new link', te: 'కొత్త లింక్ పొందండి' },
+
   // Placeholder pages (until each page's own issue is built)
   comingSoon: { en: 'This page is being built in issue', te: 'ఈ పేజీ తయారవుతోంది' },
   goTo: { en: 'Go to', te: 'వెళ్ళండి' },
