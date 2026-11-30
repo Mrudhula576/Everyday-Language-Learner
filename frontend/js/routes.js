@@ -8,13 +8,14 @@
 // issue: the GitHub issue that builds the real page. Until then a placeholder
 // page shows the title and links to the next pages in the flow.
 // exit: where the Exit link goes in focus layout (null = no Exit link).
+// guestOnly: logged-in learners are sent to Home instead.
 // sections: top-bar links (laptop only) that scroll to a section of the same page.
 
 export const ROUTES = [
-  { page: 1, path: '/', title: 'pageLanding', layout: 'public', issue: 3, next: ['/signup', '/login'],
+  { page: 1, path: '/', title: 'pageLanding', layout: 'public', issue: 3, guestOnly: true, next: ['/signup', '/login'],
     sections: [{ id: 'how', label: 'navHowItWorks' }, { id: 'accents', label: 'navAccents' }] },
-  { page: 2, path: '/signup', title: 'pageSignup', layout: 'public', issue: 4, next: ['/level-check', '/login'] },
-  { page: 8, path: '/login', title: 'pageLogin', layout: 'public', issue: 5, next: ['/home', '/forgot-password', '/signup'] },
+  { page: 2, path: '/signup', title: 'pageSignup', layout: 'public', issue: 4, guestOnly: true, next: ['/level-check', '/login'] },
+  { page: 8, path: '/login', title: 'pageLogin', layout: 'public', issue: 5, guestOnly: true, next: ['/home', '/forgot-password', '/signup'] },
   { page: 9, path: '/forgot-password', title: 'pageForgot', layout: 'public', issue: 5, next: ['/login'] },
   { page: 9, path: '/reset-password', title: 'pageReset', layout: 'public', issue: 5, next: ['/login'] },
 
